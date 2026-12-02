@@ -2,7 +2,7 @@
 
 #### Define AWS Batch Queue for SageMaker Training Job
 
-To create your batch queues, edit the file [config.py](./utils/config.py). The configuration system uses a dynamic naming convention that automatically discovers and creates resources based on attribute names.
+To create your batch queues, edit the file [config.py](./config.py). The configuration system uses a dynamic naming convention that automatically discovers and creates resources based on attribute names.
 
 ##### Configuration Naming Convention
 
