@@ -85,6 +85,11 @@ We recommend the following notebooks as a broad introduction to the capabilities
       inference/sm-app_autoscaling_realtime_endpoints_inference_components/sm-app_autoscaling_realtime_endpoints_inference_components
       inference/sm-async_inference_with_python_sdk/sm-async_inference_with_python_sdk
       inference/sm-deployment_guardrails_update_inference_endpoint_with_linear_traffic_shifting/sm-deployment_guardrails_update_inference_endpoint_with_linear_traffic_shifting
+      inference/sm-jumpstart_decision_model_inference/sm-jumpstart_decision_model_inference
+      inference/sm-jumpstart_default_payloads_inference/sm-jumpstart_default_payloads_inference
+      inference/sm-jumpstart_text_embedding_inference/sm-jumpstart_text_embedding_inference
+      inference/sm-jumpstart_text_to_video_async_inference/sm-jumpstart_text_to_video_async_inference
+      inference/sm-jumpstart_vision_language_model_inference/sm-jumpstart_vision_language_model_inference
       inference/sm-marketplace_augmented_ai_with_marketplace_ml_models/sm-marketplace_augmented_ai_with_marketplace_ml_models
       inference/sm-marketplace_build_model_package_for_listing/sm-marketplace_build_model_package_for_listing
       inference/sm-mme_with_torchserve/sm-mme_with_torchserve
