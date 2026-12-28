@@ -90,16 +90,28 @@ jobs:
           PR_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           PR_REPO_FULL: ${{ github.event.pull_request.base.repo.full_name }}
           PR_ARTIFACTS_BUCKET: notebook-test-engine-pr-674622101542-us-west-2
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           PROJECT=notebook-test-engine
 
-          # Check out the PR head of the 'sdk' secondary source. refs/pull/<N>/head
-          # resolves in the BASE repo even for fork PRs. Use the plain ref (not a
-          # ^{sha}-pinned commit) so CodeBuild checks out the ref tip;
-          # concurrency:cancel-in-progress (above) keeps only the newest commit's run,
-          # so the tip is the commit under test.
-          SDK_VERSION="refs/pull/${PR_NUMBER}/head"
+          # Build the exact commit that was reviewed and approved (PR_SHA from the
+          # triggering event), not the mutable refs/pull/<N>/head ref. Before starting,
+          # fail if the PR head has moved since this run was triggered, so a push made
+          # while waiting for manual-approval can never be built under that approval.
+          # A newer push triggers its own run (concurrency cancels this one).
+          CURRENT_SHA=$(gh api "repos/${PR_REPO_FULL}/pulls/${PR_NUMBER}" --jq '.head.sha')
+          if [ "$CURRENT_SHA" != "$PR_SHA" ]; then
+            echo "::error::PR head moved after approval: approved=${PR_SHA} current=${CURRENT_SHA}. Refusing to build."
+            echo "status=FAILED" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          if ! printf '%s' "$PR_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::PR_SHA is not a 40-char commit SHA: ${PR_SHA}"
+            echo "status=FAILED" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          SDK_VERSION="${PR_SHA}"
 
           BUILD_ID=$(aws codebuild start-build \
             --project-name "$PROJECT" \
