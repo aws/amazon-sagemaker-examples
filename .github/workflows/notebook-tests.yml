@@ -96,7 +96,7 @@ jobs:
           PROJECT=notebook-test-engine
 
           # Build the exact commit that was reviewed and approved (PR_SHA from the
-          # triggering event), not the mutable refs/pull/<N>/head ref. Before starting,
+          # triggering event), not the mutable refs/pull/<N>/head tip. Before starting,
           # fail if the PR head has moved since this run was triggered, so a push made
           # while waiting for manual-approval can never be built under that approval.
           # A newer push triggers its own run (concurrency cancels this one).
@@ -111,7 +111,10 @@ jobs:
             echo "status=FAILED" >> "$GITHUB_OUTPUT"
             exit 1
           fi
-          SDK_VERSION="${PR_SHA}"
+          # Ref plus commit form: CodeBuild fetches only this PR ref and checks out
+          # exactly PR_SHA (a bare SHA makes CodeBuild download the whole repo, and a
+          # fork-only commit lives only under refs/pull/<N>/head in the base repo).
+          SDK_VERSION="refs/pull/${PR_NUMBER}/head^{${PR_SHA}}"
 
           BUILD_ID=$(aws codebuild start-build \
             --project-name "$PROJECT" \
